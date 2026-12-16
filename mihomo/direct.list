@@ -88,8 +88,6 @@ DOMAIN-SUFFIX,jsr.io
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,logitech.io
 DOMAIN-SUFFIX,ls.apple.com
-DOMAIN-SUFFIX,mail.me.com
-DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,microsoft.cn
 DOMAIN-SUFFIX,minecraft.net
 DOMAIN-SUFFIX,minecraftshop.com
@@ -120,7 +118,6 @@ DOMAIN-SUFFIX,store.apple.com
 DOMAIN-SUFFIX,synology.com
 DOMAIN-SUFFIX,taobao.com
 DOMAIN-SUFFIX,test-ipv6.com
-DOMAIN-SUFFIX,unity3d.com
 DOMAIN-SUFFIX,update.microsoft.com
 DOMAIN-SUFFIX,vo.msecnd.net
 DOMAIN-SUFFIX,windowsupdate.com
