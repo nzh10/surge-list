@@ -20,7 +20,12 @@ NETWORK_TYPES = {"IP-CIDR", "IP-CIDR6", "GEOIP", "IP-ASN"}
 
 # Representative upstream rules used only to test ordering against the local lists.
 # These rules are fetched separately by consumers and never emitted by this script.
-SKK_AI = ("DOMAIN,api.github.com", "DOMAIN-SUFFIX,claude.ai", "DOMAIN-SUFFIX,chatgpt.com")
+SKK_AI = (
+    "DOMAIN,api.github.com",
+    "DOMAIN,gspe1-ssl.ls.apple.com",
+    "DOMAIN-SUFFIX,claude.ai",
+    "DOMAIN-SUFFIX,chatgpt.com",
+)
 SKK_REJECT = ("DOMAIN-SUFFIX,beacon.qq.com", "DOMAIN,data.bilibili.com")
 
 # Probe, Surge first match, Mihomo first match.
@@ -44,6 +49,11 @@ CASES = (
     ("chatgpt.com", "skk-ai", "skk-ai"),
     ("claude.ai", "skk-ai", "skk-ai"),
     ("anthropic.team", "ai", "ai"),
+    ("gspe1-ssl.ls.apple.com", "skk-ai", "skk-ai"),
+    ("guzzoni.apple.com", "ai", "ai"),
+    ("smoot.apple.com", "ai", "ai"),
+    ("api2.smoot.apple.com", "ai", "ai"),
+    ("guzzoni.smoot.apple.com", "ai", "ai"),
     ("graph.microsoft.com", "microsoft-proxy", "microsoft-proxy"),
     ("onedrive.live.com", "microsoft-proxy", "microsoft-proxy"),
     ("update.code.visualstudio.com", "microsoft-proxy", "microsoft-proxy"),
@@ -156,6 +166,10 @@ REJECT_OVERRIDES = {
 DIRECT_OVERRIDES = {
     ("DOMAIN-SUFFIX,registry.npmjs.org", "DOMAIN-SUFFIX,npmjs.org"),
     ("DOMAIN,download.qt.io", "DOMAIN-SUFFIX,qt.io"),
+    # Surge multi-label '*' in Apple service wildcards theoretically matches '*.smoot.apple.com'.
+    *((f"DOMAIN-WILDCARD,{prefix}*.apple.com", "DOMAIN-SUFFIX,smoot.apple.com") for prefix in (
+        "calendar", "cn-", "gdmf", "gs-loc", "ocsp", "pr-pod9-smp-device", "stocks-", "time", "weather",
+    )),
 }
 
 

@@ -3,6 +3,7 @@ DOMAIN,copilot-telemetry-service.githubusercontent.com
 DOMAIN,copilot-telemetry.githubusercontent.com
 DOMAIN,copilot-workspace.githubnext.com
 DOMAIN,copilotprodattachments.blob.core.windows.net
+DOMAIN,guzzoni.apple.com
 DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN,pplx-res.cloudinary.com
 DOMAIN,production-copilot-host-westus.webpubsub.azure.com
@@ -107,6 +108,7 @@ DOMAIN-SUFFIX,pplx.ai
 DOMAIN-SUFFIX,replicate.com
 DOMAIN-SUFFIX,runwayml.com
 DOMAIN-SUFFIX,sider.ai
+DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,suno.com

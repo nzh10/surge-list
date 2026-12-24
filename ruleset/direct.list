@@ -87,7 +87,6 @@ DOMAIN-SUFFIX,jetbrains.com
 DOMAIN-SUFFIX,jsr.io
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,logitech.io
-DOMAIN-SUFFIX,ls.apple.com
 DOMAIN-SUFFIX,microsoft.cn
 DOMAIN-SUFFIX,minecraft.net
 DOMAIN-SUFFIX,minecraftshop.com
@@ -110,7 +109,6 @@ DOMAIN-SUFFIX,registry.npmjs.org
 DOMAIN-SUFFIX,registry.yarnpkg.com
 DOMAIN-SUFFIX,rubygems.org
 DOMAIN-SUFFIX,siri.apple.com
-DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN-SUFFIX,smzdm.com
 DOMAIN-SUFFIX,static.crates.io
 DOMAIN-SUFFIX,steamcontent.com
