@@ -35,6 +35,7 @@ CASES = (
     ("download.qt.io", "direct", "direct"),
     ("www.qt.io", "eu", "eu"),
     ("p01-caldav.icloud.com", "direct", "direct"),
+    ("global.quickconnect.cn", "direct", "direct"),
     ("api.github.com", "skk-ai", "skk-ai"),
     ("github.com", "hk", "hk"),
     ("copilot-proxy.githubusercontent.com", "ai", "ai"),
