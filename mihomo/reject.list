@@ -79,6 +79,11 @@ DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com
 DOMAIN-SUFFIX,umeng.com
 DOMAIN-SUFFIX,umengcloud.com
 DOMAIN-SUFFIX,shuzilm.cn
+DOMAIN-SUFFIX,appsflyersdk.com
+DOMAIN,udns.weixin.qq.com
+DOMAIN,httpdns.meituan.com
+DOMAIN,httpdnsvip.meituan.com
+IP-CIDR,103.37.155.60/32,no-resolve
 IP-CIDR,119.29.29.88/32,no-resolve
 IP-CIDR,119.29.29.90/32,no-resolve
 IP-CIDR,119.29.29.96/32,no-resolve
