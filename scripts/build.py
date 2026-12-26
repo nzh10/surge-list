@@ -57,6 +57,11 @@ CASES = (
     ("4-courier.push.apple.com", "direct", "direct"),
     ("25-courier2.push.apple.com", "direct", "direct"),
     ("init.push.apple.com", "direct", "direct"),
+    ("apple.cn", "direct", "direct"),
+    ("kt-prod.ess.apple.com", "direct", "direct"),
+    ("gsp9-ssl.apple.com", "direct", "direct"),
+    ("gsp10-ssl.apple.com", "direct", "direct"),
+    ("mail.me.com", "hk", "hk"),
     ("developer.apple.com", "hk", "hk"),
     ("developerservices2.apple.com", "hk", "hk"),
     ("appstoreconnect.apple.com", "hk", "hk"),
@@ -102,10 +107,25 @@ CASES = (
     ("172.110.32.1", "youtube", "youtube"),
     ("74.125.42.1", "google", "google"),
     ("securemetrics.apple.com", "reject", "reject"),
+    ("iphonesubmissions.apple.com", "reject", "reject"),
     ("beacon.qq.com", "skk-reject", "skk-reject"),
     ("appcloud.zhihu.com", "reject", "reject"),
     ("crashlyticsreports-pa.googleapis.com", "reject", "reject"),
     ("google-analytics.com", "reject", "reject"),
+    ("googleads.g.doubleclick.net", "reject", "reject"),
+    ("app-ads-services.com", "reject", "reject"),
+    ("app-measurement.com", "reject", "reject"),
+    ("adservice.google.com", "reject", "reject"),
+    ("ads.youtube.com", "reject", "reject"),
+    ("www.googleadservices.com", "hk", "hk"),
+    ("www.googletagmanager.com", "hk", "hk"),
+    ("sf3-cdn-tos.pglstatp-toutiao.com", "reject", "reject"),
+    ("api-access.pangolin-sdk-toutiao.com", "reject", "reject"),
+    ("alog.umeng.com", "reject", "reject"),
+    ("a.shuzilm.cn", "reject", "reject"),
+    ("119.29.29.90", "reject", "reject"),
+    ("180.76.76.112", "reject", "reject"),
+    ("203.107.1.66", "reject", "reject"),
     ("https://api.zhihu.com/brand/question/123/card?foo=1", "reject", "direct"),
     ("https://api.zhihu.com/commercial_api/launch_v2?foo=1", "reject", "direct"),
     ("https://api.zhihu.com/commercial_api/real_time_launch_v2?foo=1", "reject", "direct"),
@@ -194,9 +214,24 @@ def test_precedence(surge, mihomo):
                 raise ValueError(f"{engine} {probe}: expected {expected}, got {actual}")
 
 
-# The Google API family shares a suffix with one explicitly rejected endpoint.
+# Explicit reject rules that intentionally override broader Google/YouTube suffixes.
 REJECT_OVERRIDES = {
     ("DOMAIN-SUFFIX,crashlyticsreports-pa.googleapis.com", "DOMAIN-SUFFIX,googleapis.com"),
+    ("DOMAIN-SUFFIX,adtrafficquality.google", "DOMAIN-SUFFIX,google"),
+    ("DOMAIN-SUFFIX,ads.youtube.com", "DOMAIN-SUFFIX,youtube.com"),
+    ("DOMAIN-SUFFIX,ads.youtube.com", "DOMAIN-KEYWORD,youtube"),
+    ("DOMAIN-SUFFIX,adservice.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN-SUFFIX,analytics.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN-SUFFIX,analytics-alv.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN-SUFFIX,googleadapis.l.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN,gstaticadssl.l.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN-SUFFIX,mail-ads.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN-SUFFIX,mobileads.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN,pagead-googlehosted.l.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN-SUFFIX,pagead.l.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN-SUFFIX,partnerad.l.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN,ssl-google-analytics.l.google.com", "DOMAIN-SUFFIX,google.com"),
+    ("DOMAIN,www-google-analytics.l.google.com", "DOMAIN-SUFFIX,google.com"),
 }
 DIRECT_OVERRIDES = {
     # Surge multi-label '*' in Apple service wildcards theoretically matches '*.smoot.apple.com'.

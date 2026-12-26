@@ -42,6 +42,9 @@ DOMAIN,valid.apple.com
 DOMAIN,wps.apple.com
 DOMAIN,wustat.windows.com
 DOMAIN,www.apple.com
+DOMAIN,gsp9-ssl.apple.com
+DOMAIN,gsp10-ssl.apple.com
+DOMAIN,kt-prod.ess.apple.com
 DOMAIN-SUFFIX,178.com
 DOMAIN-SUFFIX,21vbc.com
 DOMAIN-SUFFIX,aaplimg.com
@@ -115,5 +118,6 @@ DOMAIN-SUFFIX,xp.apple.com
 DOMAIN-SUFFIX,zhihu.com
 DOMAIN-SUFFIX,zhimg.com
 DOMAIN-SUFFIX,zijieapi.com
+DOMAIN-SUFFIX,apple.cn
 PROCESS-PATH,/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstoreagent
 PROCESS-PATH,/usr/libexec/timed
