@@ -1,3 +1,14 @@
+DOMAIN,api.appstoreconnect.apple.com
+DOMAIN,appstoreconnect.apple.com
+DOMAIN,contentdelivery01.itunes.apple.com
+DOMAIN,contentdelivery02.itunes.apple.com
+DOMAIN,developer.apple.com
+DOMAIN,developerservices2.apple.com
+DOMAIN,gsa.apple.com
+DOMAIN,gsas.apple.com
+DOMAIN,idmsa.apple.com
+DOMAIN,notary-submissions-prod.s3-accelerate.amazonaws.com
+DOMAIN,timestamp.apple.com
 DOMAIN-SUFFIX,github.com
 DOMAIN-SUFFIX,githubusercontent.com
 DOMAIN-SUFFIX,githubassets.com

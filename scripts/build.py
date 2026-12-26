@@ -30,10 +30,41 @@ SKK_REJECT = ("DOMAIN-SUFFIX,beacon.qq.com", "DOMAIN,data.bilibili.com")
 
 # Probe, Surge first match, Mihomo first match.
 CASES = (
-    ("registry.npmjs.org", "direct", "direct"),
+    ("registry.npmjs.org", "hk", "hk"),
     ("www.npmjs.org", "hk", "hk"),
-    ("download.qt.io", "direct", "direct"),
+    ("download.qt.io", "eu", "eu"),
     ("www.qt.io", "eu", "eu"),
+    ("crates.io", None, None),
+    ("static.crates.io", None, None),
+    ("rubygems.org", None, None),
+    ("registry.yarnpkg.com", None, None),
+    ("deno.land", None, None),
+    ("jsr.io", None, None),
+    ("digicert.com", None, None),
+    ("mirrors.aliyun.com", "direct", "direct"),
+    ("registry.npmmirror.com", "direct", "direct"),
+    ("goproxy.cn", "direct", "direct"),
+    ("download.developer.apple.com", "direct", "direct"),
+    ("valid.apple.com", "direct", "direct"),
+    ("itunesconnect.apple.com", "direct", "direct"),
+    ("downloaddispatch.itunes.apple.com", "direct", "direct"),
+    ("iosapps.itunes.apple.com", "direct", "direct"),
+    ("itunes.apple.com", "direct", "direct"),
+    ("time.apple.com", "direct", "direct"),
+    ("time.asia.apple.com", "direct", None),
+    ("time-ios.apple.com", "direct", None),
+    ("time1.apple.com", "direct", None),
+    ("developer.apple.com", "hk", "hk"),
+    ("developerservices2.apple.com", "hk", "hk"),
+    ("appstoreconnect.apple.com", "hk", "hk"),
+    ("api.appstoreconnect.apple.com", "hk", "hk"),
+    ("timestamp.apple.com", "hk", "hk"),
+    ("idmsa.apple.com", "hk", "hk"),
+    ("gsa.apple.com", "hk", "hk"),
+    ("gsas.apple.com", "hk", "hk"),
+    ("notary-submissions-prod.s3-accelerate.amazonaws.com", "hk", "hk"),
+    ("contentdelivery01.itunes.apple.com", "hk", "hk"),
+    ("contentdelivery02.itunes.apple.com", "hk", "hk"),
     ("p01-caldav.icloud.com", "direct", "direct"),
     ("global.quickconnect.cn", "direct", "direct"),
     ("api.github.com", "skk-ai", "skk-ai"),
@@ -165,11 +196,9 @@ REJECT_OVERRIDES = {
     ("DOMAIN-SUFFIX,crashlyticsreports-pa.googleapis.com", "DOMAIN-SUFFIX,googleapis.com"),
 }
 DIRECT_OVERRIDES = {
-    ("DOMAIN-SUFFIX,registry.npmjs.org", "DOMAIN-SUFFIX,npmjs.org"),
-    ("DOMAIN,download.qt.io", "DOMAIN-SUFFIX,qt.io"),
     # Surge multi-label '*' in Apple service wildcards theoretically matches '*.smoot.apple.com'.
     *((f"DOMAIN-WILDCARD,{prefix}*.apple.com", "DOMAIN-SUFFIX,smoot.apple.com") for prefix in (
-        "calendar", "cn-", "gdmf", "gs-loc", "ocsp", "pr-pod9-smp-device", "stocks-", "time", "weather",
+        "calendar", "cn-", "gdmf", "gs-loc", "ocsp", "pr-pod9-smp-device", "stocks-", "time-", "time.", "weather",
     )),
 }
 

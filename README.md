@@ -12,17 +12,19 @@ branch. [SKK rules](https://ruleset.skk.moe/)
 | Order | Rules | Policy intent |
 | --- | --- | --- |
 | 1 | `reject`, SKK `reject-drop` and `reject-no-drop` | Block telemetry and keep the appropriate reject action. |
-| 2 | `direct` | Explicit direct exceptions, including iCloud, development services and package registries. |
+| 2 | `direct` | Explicit direct exceptions, including iCloud, Apple static CDNs and domestic package mirrors. |
 | 3 | Consumer QUIC rejection | Apply after the explicit direct whitelist. |
 | 4 | `ai`, `google`, `youtube`, SKK `ai` and `apple_intelligence` | Use the AI policy. SKK AI owns `api.github.com`, with the HK GitHub suffix as the fallback for other GitHub traffic. |
 | 5 | `bilibili` | Use BILI with selectable DIRECT and HK. Covers mainland, international, and CDN endpoints. |
 | 6 | `microsoft-proxy`, `hk`, `japan`, `eu` | Route the three Microsoft proxy exceptions before the standard Microsoft CDN rules. Apply region overrides before the SKK defaults. |
 
-The direct registry and Qt download exceptions take priority over their
-regional suffixes. The reject list's Crashlytics endpoint takes priority
-over the Google API suffix. Google Safe Browsing China and Google Play
-connectivity checks use AI through the Google list. The local AI lists
-retain the explicit OpenAI suffix alongside SKK's broader keyword.
+Apple developer, signing, authentication, timestamp and notary control
+endpoints route through `hk`, while Apple static CDNs and domestic
+package mirrors stay `direct`. The reject list's Crashlytics endpoint
+takes priority over the Google API suffix. Google Safe Browsing China
+and Google Play connectivity checks use AI through the Google list.
+The local AI lists retain the explicit OpenAI suffix alongside SKK's
+broader keyword.
 
 ## Build and use
 
