@@ -76,6 +76,7 @@ CASES = (
     ("p01-caldav.icloud.com", "direct", "direct"),
     ("global.quickconnect.cn", "direct", "direct"),
     ("api.vivoglobal.com", "direct", "direct"),
+    ("dl.listdl.com", "direct", "direct"),
     ("api.github.com", "skk-ai", "skk-ai"),
     ("github.com", "hk", "hk"),
     ("copilot-proxy.githubusercontent.com", "ai", "ai"),
